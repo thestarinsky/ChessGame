@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国际象棋 - 支持人机对战与AI训练</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>国际象棋</h1>
+            <div class="game-mode-switch">
+                <button class="game-mode-btn active" data-game-mode="classic">经典对弈</button>
+                <button class="game-mode-btn" data-game-mode="flip">翻棋模式</button>
+            </div>
+            <div class="mode-tabs" id="classicTabs">
+                <button class="tab-btn active" data-mode="human-vs-ai">人机对战</button>
+                <button class="tab-btn" data-mode="human-vs-human">双人对战</button>
+                <button class="tab-btn" data-mode="ai-vs-ai">AI对战</button>
+                <button class="tab-btn" data-mode="training">训练模式</button>
+            </div>
+            <div class="mode-tabs hidden" id="flipTabs">
+                <button class="tab-btn active" data-mode="human-vs-ai">人机对战</button>
+                <button class="tab-btn" data-mode="human-vs-human">双人对战</button>
+                <button class="tab-btn" data-mode="ai-vs-ai">AI对战</button>
+                <button class="tab-btn" data-mode="training">训练模式</button>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="board-section">
+                <div class="player-info top">
+                    <span class="player-name" id="topPlayerName">黑方 (AI)</span>
+                    <span class="captured" id="topCaptured"></span>
+                    <span class="think-time" id="topThink"></span>
+                </div>
+                <div class="board-wrap">
+                    <div id="board" class="chess-board"></div>
+                    <div id="overlay" class="board-overlay hidden">
+                        <div class="overlay-card">
+                            <h2 id="overlayTitle"></h2>
+                            <p id="overlayText"></p>
+                            <button id="overlayBtn" class="btn btn-primary">新游戏</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="player-info bottom">
+                    <span class="player-name" id="bottomPlayerName">白方 (你)</span>
+                    <span class="captured" id="bottomCaptured"></span>
+                    <span class="think-time" id="bottomThink"></span>
+                </div>
+            </section>
+
+            <aside class="side-panel">
+                <div class="panel">
+                    <h3>对局信息</h3>
+                    <div class="info-row">
+                        <span>当前回合:</span>
+                        <strong id="turnInfo">白方</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>状态:</span>
+                        <strong id="statusInfo">进行中</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>步数:</span>
+                        <strong id="moveCount">0</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>评估:</span>
+                        <strong id="evalScore">0.0</strong>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>AI 设置</h3>
+                    <div class="param-group">
+                        <label for="aiDepth">搜索深度 (1-4)</label>
+                        <input type="number" id="aiDepth" min="1" max="4" value="3">
+                    </div>
+                    <div class="param-group">
+                        <label for="aiColor">AI执子方</label>
+                        <select id="aiColor">
+                            <option value="b">黑方</option>
+                            <option value="w">白方</option>
+                        </select>
+                    </div>
+                    <div class="param-group">
+                        <label for="useAlphaBeta">Alpha-Beta剪枝</label>
+                        <input type="checkbox" id="useAlphaBeta" checked>
+                    </div>
+                    <div class="param-group">
+                        <label for="aiThinkDelay">AI思考延迟(ms)</label>
+                        <input type="number" id="aiThinkDelay" min="0" max="5000" value="300">
+                    </div>
+                    <div class="param-group">
+                        <label for="moveSortHeuristic">走法排序启发</label>
+                        <input type="checkbox" id="moveSortHeuristic" checked>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>操作</h3>
+                    <div class="btn-group">
+                        <button id="newGameBtn" class="btn btn-primary">新游戏</button>
+                        <button id="undoBtn" class="btn btn-secondary">悔棋</button>
+                        <button id="aiMoveBtn" class="btn btn-secondary">AI走一步</button>
+                        <button id="flipBtn" class="btn btn-secondary">翻转棋盘</button>
+                        <button id="exportBtn" class="btn btn-secondary">导出FEN</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>走棋记录</h3>
+                    <div id="moveList" class="move-list"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>AI训练状态</h3>
+                    <pre id="aiStateView" class="ai-state">未启动</pre>
+                    <button id="aiStepBtn" class="btn btn-small">单步执行</button>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="app-footer">
+            <p id="footerHint">详细接口说明请查阅 <code>接口使用说明.md</code>。控制台可访问 <code>chessEnv</code> 进行AI训练。</p>
+        </footer>
+    </div>
+
+    <script src="js/board.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/ai_interface.js"></script>
+    <script src="js/flip_board.js"></script>
+    <script src="js/flip_ai.js"></script>
+    <script src="js/flip_ai_interface.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
